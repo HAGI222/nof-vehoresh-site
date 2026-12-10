@@ -882,7 +882,3 @@ main .museum{font-size:.82rem!important}
 .team-row-sec>.wrap{display:block!important}
 .team-strip{width:100%}
 
-/* olive branch beside the wordmark in the header */
-.top .brand{display:inline-flex;align-items:center;gap:.55em}
-.wm-olive{display:block;height:3.1em;width:auto;flex:none;margin-block:-.4em}
-@media (max-width:700px){.wm-olive{height:2.6em}}
