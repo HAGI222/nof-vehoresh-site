@@ -1179,3 +1179,64 @@ a.plant:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
   .burger::before{content:"";position:absolute;inset:-8px -14px}
   .menu-open .hdr{justify-content:flex-start;gap:16px;padding-inline:22px 10px}
 }
+
+/* services drop-down, wide panel with picture cards (10.12) */
+.dd{display:flex;align-items:center;gap:5px}
+.dd-ar{width:10px;height:7px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s}
+.dd-list{position:absolute;top:100%;left:0;right:0;background:var(--white,#fafaf0);color:var(--ink);text-shadow:none;letter-spacing:normal;box-shadow:0 22px 40px rgba(14,20,12,.14);border-top:1px solid rgba(139,105,78,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s;z-index:5}
+.dd-list::before{content:"";position:absolute;inset:-30px 0 auto 0;height:30px}
+.mm-in{max-width:1500px;margin:0 auto;padding:26px var(--gut) 34px}
+.mm-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.mm-title{font-family:var(--display);font-size:34px;line-height:1;color:var(--olive)}
+.mm-all{font-size:16px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--olive) !important;padding-bottom:3px !important}
+.mm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.mm-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);border:0 !important;padding:0 !important}
+.mm-img{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;margin-bottom:8px;background:#e9e5d4}
+.mm-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mm-card:hover .mm-img img{transform:scale(1.05)}
+.mm-card b{font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:.02em;line-height:1.2}
+.mm-card small{font-family:Rubik,sans-serif;font-size:14px;color:var(--brown-deep);letter-spacing:0}
+.mm-card:hover b{color:var(--olive)}
+.dd:hover .dd-list,.dd:focus-within .dd-list{opacity:1;visibility:visible;transform:none}
+.dd:hover .dd-ar,.dd:focus-within .dd-ar{transform:rotate(180deg)}
+.hdr:has(.dd:hover),.hdr:has(.dd:focus-within){background:var(--white,#fafaf0);color:var(--ink)}
+.hdr:has(.dd:hover)::before,.hdr:has(.dd:focus-within)::before{opacity:0}
+.hdr:has(.dd:hover) .logo,.hdr:has(.dd:hover) .nav,.hdr:has(.dd:hover) > .cta{text-shadow:none}
+.hdr:has(.dd:hover) .logo{color:var(--brown)}
+.menu .menu-sub{display:flex;flex-direction:column;padding:2px 0 10px;padding-inline-start:2.4em;border-bottom:1px solid rgba(139,105,78,.28)}
+.menu .menu-sub a{font-size:16px;font-weight:400;line-height:1.3;padding:6px 0;color:var(--brown-deep)}
+.menu > a:has(+ .menu-sub){border-bottom:0}
+
+/* opening video on the home page (10.12) */
+.hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){ .hero-video video{animation:none} }
+
+/* floating WhatsApp button, green with words, on every page (10.12) */
+.wa.wa-pill{width:auto;height:auto;display:flex;align-items:center;gap:10px;padding:13px 22px 13px 18px;border-radius:999px;background:#25D366;color:#fff;font-family:Rubik,sans-serif;font-weight:700;font-size:17px;line-height:1;text-decoration:none;box-shadow:0 12px 28px -8px rgba(18,140,70,.6);animation:wa-in .5s ease .8s both}
+.wa.wa-pill:hover{background:#1ebe5b;transform:translateY(-2px)}
+.wa.wa-pill svg{width:26px;height:26px;flex:none}
+.wa.wa-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:wa-ring 2.6s ease-out 2s infinite;pointer-events:none}
+@keyframes wa-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes wa-ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+.stick{display:none !important}
+@media (max-width:767px){ .wa.wa-pill{right:14px;bottom:14px;font-size:16px;padding:12px 18px 12px 15px} }
+@media (prefers-reduced-motion:reduce){ .wa.wa-pill,.wa.wa-pill::after{animation:none} }
+
+/* Itai, 10.12: the project description on a coloured box (the colour of the captions on the Haifa yard page), on every garden page */
+.col.desc{background:var(--paper);border-radius:var(--round);padding:clamp(22px,2.6vw,36px) clamp(22px,3vw,46px);max-width:860px;margin-inline:auto;text-align:center}
+.col.desc p:last-child{margin-bottom:0}
+.sec.center .col.desc{margin-top:.4em}
+.shots video{display:block;width:100%;height:auto;background:#e6e0c6}
+/* rows of small photos on the services page (before/after, maintenance, public, process) */
+.svc-strip{background:var(--white);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px var(--gut) 34px}
+.svc-strip.four{grid-template-columns:repeat(4,1fr)}
+.svc-strip.five{grid-template-columns:repeat(5,1fr);padding:0 0 46px;background:transparent}
+.svc-strip figure{margin:0;border-radius:var(--round);overflow:hidden;background:#e6e0c6;position:relative;aspect-ratio:4/5}
+.svc-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.svc-strip figcaption{position:absolute;inset-inline-start:10px;top:10px;background:var(--paper);color:var(--soft);font-size:14.5px;line-height:1;padding:7px 11px;border-radius:999px}
+.gal-head{padding-bottom:18px}
+@media (max-width:767px){
+  .svc-strip,.svc-strip.four{grid-template-columns:repeat(2,1fr);gap:8px}
+  .svc-strip.five{grid-template-columns:repeat(2,1fr);gap:8px}
+  .svc-strip.five figure:first-child{grid-column:1/-1;aspect-ratio:3/2}
+}
